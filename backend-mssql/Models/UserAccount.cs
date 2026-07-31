@@ -31,6 +31,6 @@ namespace backend_mssql.Models
         public string? notes { get; set; }
 
         public Organisation? Organisations { get; set; }
-        public User? Users { get; set; }
+        public User? User { get; set; }
     }
 }

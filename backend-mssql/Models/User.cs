@@ -21,6 +21,6 @@ namespace backend_mssql.Models
         public DateOnly createdAt { get; set; }
         public Role? Roles { get; set; }
 
-        public ICollection<UserAccount> UserAccounts { get; set; } = new List<UserAccount>();
+        public UserAccount? UserAccounts { get; set; }
     }
 }

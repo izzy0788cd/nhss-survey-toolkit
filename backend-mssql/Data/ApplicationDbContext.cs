@@ -62,6 +62,11 @@ namespace backend_mssql.Data
                 .WithMany(c => c.Standards)
                 .HasForeignKey(s => s.componentId);
 
+            modelBuilder.Entity<Standard>()
+                .HasOne(s => s.Function)
+                .WithMany(f => f.Standards)
+                .HasForeignKey(s => s.functionId);
+
             modelBuilder.Entity<Criterion>().HasKey(c => c.criterionId);
             modelBuilder.Entity<Criterion>()
                 .HasOne(c => c.Standard)
@@ -80,6 +85,19 @@ namespace backend_mssql.Data
                 .WithMany(c => c.Evidence)
                 .HasForeignKey(e => e.complianceId);
 
+            modelBuilder.Entity<Region>().HasKey(r => r.regionId);
+            modelBuilder.Entity<Province>().HasKey(p => p.provinceId);
+            modelBuilder.Entity<Province>()
+                .HasOne(p => p.Region)
+                .WithMany(r => r.Provinces)
+                .HasForeignKey(p => p.regionId);
+
+            modelBuilder.Entity<District>().HasKey(d => d.districtId);
+            modelBuilder.Entity<District>()
+                .HasOne(d => d.Province)
+                .WithMany(p => p.Districts)
+                .HasForeignKey(d => d.provinceId);
+
             modelBuilder.Entity<Score>().HasKey(s => s.scoreId);
             modelBuilder.Entity<Score>()
                 .HasMany(s => s.SurveyAssessments)
@@ -91,8 +109,7 @@ namespace backend_mssql.Data
                 .HasMany(r => r.SurveyAssessments)
                 .WithOne(sa => sa.riskRating)
                 .HasForeignKey(sa => sa.riskId);
-
-            modelBuilder.Entity<CertStatus>().HasKey(c => c.certStatusId);
+                
             modelBuilder.Entity<Standard>()
                 .HasMany(s => s.SurveyAssessments)
                 .WithOne(sa => sa.Standard)
@@ -135,9 +152,60 @@ namespace backend_mssql.Data
                 .HasForeignKey(f => f.levelId);
 
             modelBuilder.Entity<Facility>()
+                .HasOne(f => f.District)
+                .WithMany(d => d.Facilities)
+                .HasForeignKey(f => f.districtId);
+
+            modelBuilder.Entity<Facility>()
+                .HasOne(f => f.Province)
+                .WithMany(p => p.Facilities)
+                .HasForeignKey(f => f.provinceId);
+
+            modelBuilder.Entity<Facility>()
+                .HasOne(f => f.Region)
+                .WithMany(r => r.Facilities)
+                .HasForeignKey(f => f.regionId);
+
+            modelBuilder.Entity<Facility>()
                 .HasOne(f => f.Organisation)
                 .WithMany(o => o.Facilities)
                 .HasForeignKey(f => f.organisationId);
+
+            modelBuilder.Entity<Facility>()
+                .HasOne(f => f.Status)
+                .WithMany(s => s.Facilities)
+                .HasForeignKey(f => f.statusId);
+
+            modelBuilder.Entity<Role>().HasKey(r => r.roleId);
+            modelBuilder.Entity<User>().HasKey(u => u.userId);
+            modelBuilder.Entity<User>()
+                .HasOne(u => u.Roles)
+                .WithMany(r => r.Users)
+                .HasForeignKey(u => u.roleId);
+
+            modelBuilder.Entity<UserAccount>().HasKey(a => a.accountId);
+            modelBuilder.Entity<UserAccount>()
+                .HasOne(a => a.User)
+                .WithOne(u => u.UserAccounts)
+                .HasForeignKey<UserAccount>(a => a.userId);
+
+            modelBuilder.Entity<UserAccount>()
+                .HasOne(a => a.Organisations)
+                .WithMany(o => o.UserAccounts)
+                .HasForeignKey(a => a.organisationId);
+
+            modelBuilder.Entity<CertStatus>().HasKey(c => c.certStatusId);
+            modelBuilder.Entity<Specialisation>().HasKey(s => s.specialisationId);
+            modelBuilder.Entity<Surveyor>().HasKey(s => s.surveyorId);
+            modelBuilder.Entity<Surveyor>()
+                .HasOne(s => s.CertStatus)
+                .WithMany(c => c.Surveyors)
+                .HasForeignKey(s => s.certStatusId);
+
+            modelBuilder.Entity<Surveyor>()
+                .HasOne(s => s.Specialisation)
+                .WithMany(sp => sp.Surveyors)
+                .HasForeignKey(s => s.specialisationId);
         }
     }
 }

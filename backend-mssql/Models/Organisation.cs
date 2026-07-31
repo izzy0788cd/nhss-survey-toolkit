@@ -20,5 +20,6 @@ namespace backend_mssql.Models
         public Category? Category { get; set; }
 
         public ICollection<Facility> Facilities { get; set; } = new List<Facility>();
+        public ICollection<UserAccount> UserAccounts { get; set; } = new List<UserAccount>();
     }
 }
