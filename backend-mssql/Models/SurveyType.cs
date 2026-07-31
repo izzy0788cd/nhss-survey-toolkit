@@ -15,5 +15,7 @@ namespace backend_mssql.Models
         public required string surveyTypeName { get; set; }
         [MaxLength(500)]
         public string? surveyTypeDescription { get; set; }
+
+        public ICollection<Survey> Surveys { get; set; } = new List<Survey>();
     }
 }

@@ -7,25 +7,25 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace backend_mssql.Models
 {
-    public class SurveyAssessments
+    public class SurveyAssessment
     {
         [Key]
         public int assessmentId { get; set; }
-        [ForeignKey("Surveyors")]
+        [ForeignKey("Surveyor")]
         public int surveyorId { get; set; }
-        public Surveyors? Surveyor { get; set; }
-        [ForeignKey("Surveys")]
+        public Surveyor? Surveyor { get; set; }
+        [ForeignKey("Survey")]
         public int surveyId { get; set; }
-        public Surveys? Survey { get; set; }
-        [ForeignKey("Components")]
+        public Survey? Survey { get; set; }
+        [ForeignKey("Component")]
         public int componentId { get; set; }
-        public Components? Component { get; set; }
-        [ForeignKey("Standards")]
+        public Component? Component { get; set; }
+        [ForeignKey("Standard")]
         public int standardId { get; set; }
-        public Standards? Standard { get; set; }
-        [ForeignKey("Criteria")]
+        public Standard? Standard { get; set; }
+        [ForeignKey("Criterion")]
         public int criteriaId { get; set; }
-        public Criteria? Criteria { get; set; }
+        public Criterion? Criterion { get; set; }
         [ForeignKey("Compliance")]
         public int complianceId { get; set; }
         public Compliance? Compliance { get; set; }
@@ -33,12 +33,12 @@ namespace backend_mssql.Models
         public int evidenceId { get; set; }
         public Evidence? Evidence { get; set; }
         public string? evidenceComments { get; set; }
-        [ForeignKey("Scores")]
+        [ForeignKey("Score")]
         public int scoreId { get; set; }
-        public Scores? Score { get; set; }
-        [ForeignKey("Risk")]
+        public Score? Score { get; set; }
+        [ForeignKey("RiskRating")]
         public int riskId { get; set; }
-        public Risk? Risk { get; set; }
+        public RiskRating? riskRating { get; set; }
         [MaxLength(500)]
         public string? riskComments { get; set; }
     }

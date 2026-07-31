@@ -17,5 +17,7 @@ namespace backend_mssql.Models
         [ForeignKey("Compliance")]
         public required int complianceId { get; set; }
         public Compliance? Compliance { get; set; }
+
+        public ICollection<SurveyAssessment>? SurveyAssessments { get; set; } = new List<SurveyAssessment>();
     }
 }

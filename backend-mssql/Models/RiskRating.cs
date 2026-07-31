@@ -7,7 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace backend_mssql.Models
 {
-    public class Risk
+    public class RiskRating
     {
         [Key]
         public int riskId { get; set; }
@@ -17,5 +17,7 @@ namespace backend_mssql.Models
         public required string riskLabel { get; set; }
         [MaxLength(500)]
         public string? riskDescription { get; set; }
+
+        public ICollection<SurveyAssessment> SurveyAssessments { get; set; } = new List<SurveyAssessment>();
     }
 }

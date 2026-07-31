@@ -7,7 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace backend_mssql.Models
 {
-    public class Organisations
+    public class Organisation
     {
         [Key]
         public int organisationId { get; set; }
@@ -17,6 +17,8 @@ namespace backend_mssql.Models
         public required int categoryId { get; set; }
         [MaxLength(500)]
         public required string organisationDescription { get; set; }
-        public Categories? Category { get; set; }
+        public Category? Category { get; set; }
+
+        public ICollection<Facility> Facilities { get; set; } = new List<Facility>();
     }
 }

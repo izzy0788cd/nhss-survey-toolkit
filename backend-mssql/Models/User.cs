@@ -7,7 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace backend_mssql.Models
 {
-    public class Users
+    public class User
     {
         [Key]
         public int userId { get; set; }
@@ -15,10 +15,12 @@ namespace backend_mssql.Models
         public required string userName { get; set; }
         [Required, MaxLength(200)]
         public required string passwordHash { get; set; }        
-        [ForeignKey("Roles")]
+        [ForeignKey("Role")]
         public int roleId { get; set; }
         public bool isActive { get; set; }
         public DateOnly createdAt { get; set; }
-        public Roles? Roles { get; set; }
+        public Role? Roles { get; set; }
+
+        public ICollection<UserAccount> UserAccounts { get; set; } = new List<UserAccount>();
     }
 }

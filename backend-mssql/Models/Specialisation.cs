@@ -15,5 +15,7 @@ namespace backend_mssql.Models
         public required string specialisationName { get; set; }
         [MaxLength(500)]
         public string? specialisationDescription { get; set; }
+
+        public ICollection<Surveyor> Surveyors { get; set; } = new List<Surveyor>();
     }
 }
