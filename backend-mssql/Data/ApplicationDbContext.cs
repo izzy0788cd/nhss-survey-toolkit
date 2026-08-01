@@ -11,6 +11,7 @@ namespace backend_mssql.Data
     {
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
         {
+            
         }
 
         // survey toolkit, framework, from the NHSS, including 'components'
@@ -30,7 +31,7 @@ namespace backend_mssql.Data
         public DbSet<Level> Levels => Set<Level>();
         public DbSet<Category> Categories => Set<Category>();
         public DbSet<Organisation> Organizations => Set<Organisation>();
-        public DbSet<CreditationStatus> Status => Set<CreditationStatus>();
+        public DbSet<CreditationStatus> CreditationStatus => Set<CreditationStatus>();
         public DbSet<Facility> Facilities => Set<Facility>();
 
         // User accounts and roles
@@ -53,6 +54,8 @@ namespace backend_mssql.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            base.OnModelCreating(modelBuilder);
+
             modelBuilder.Entity<Component>().HasKey(c => c.componentId);
             modelBuilder.Entity<Function>().HasKey(f => f.functionId);
 
@@ -128,18 +131,50 @@ namespace backend_mssql.Data
                 .HasForeignKey(sa => sa.surveyorId);
 
             modelBuilder.Entity<SurveyType>().HasKey(s => s.surveyTypeId);
-            modelBuilder.Entity<SurveyType>()
-                .HasMany(st => st.Surveys)
-                .WithOne(s => s.SurveyType)
-                .HasForeignKey(s => s.surveyTypeId);
 
             modelBuilder.Entity<Survey>().HasKey(s => s.surveyId);
             modelBuilder.Entity<Survey>()
-                .HasMany(s => s.SurveyAssessments)
-                .WithOne(sa => sa.Survey)
-                .HasForeignKey(sa => sa.surveyId);
+                .HasOne(f => f.Facility)
+                .WithMany(f => f.Surveys)
+                .HasForeignKey(f => f.facilityId);
+
+            modelBuilder.Entity<Survey>()
+                .HasOne(st => st.SurveyType)
+                .WithMany(s => s.Surveys)
+                .HasForeignKey(s => s.surveyTypeId);
+
+            modelBuilder.Entity<Survey>()
+                .HasOne(s => s.Surveyor)
+                .WithMany(s => s.Surveys)
+                .HasForeignKey(s => s.surveyorId);
 
             modelBuilder.Entity<SurveyAssessment>().HasKey(a => a.assessmentId);
+
+            modelBuilder.Entity<SurveyAssessment>()
+                .HasOne(sa => sa.Survey)
+                .WithMany(s => s.SurveyAssessments)
+                .HasForeignKey(sa => sa.surveyId);
+
+            modelBuilder.Entity<SurveyAssessment>()
+                .HasOne(c => c.Component)
+                .WithMany(c => c.SurveyAssessments)
+                .HasForeignKey(sa => sa.componentId);
+
+            modelBuilder.Entity<SurveyAssessment>()
+                .HasOne(sa => sa.Standard)
+                .WithMany(s => s.SurveyAssessments)
+                .HasForeignKey(sa => sa.standardId);
+
+            modelBuilder.Entity<SurveyAssessment>()
+                .HasOne(sa => sa.Criterion)
+                .WithMany(c => c.SurveyAssessments)
+                .HasForeignKey(sa => sa.criteriaId);
+
+            modelBuilder.Entity<SurveyAssessment>()
+                .HasOne(c => c.Compliance)
+                .WithMany(c => c.SurveyAssessments)
+                .HasForeignKey(sa => sa.complianceId);
+
             modelBuilder.Entity<SurveyAssessment>()
                 .HasOne(sa => sa.Evidence)
                 .WithMany(e => e.SurveyAssessments)
@@ -155,16 +190,6 @@ namespace backend_mssql.Data
                 .HasOne(f => f.District)
                 .WithMany(d => d.Facilities)
                 .HasForeignKey(f => f.districtId);
-
-            modelBuilder.Entity<Facility>()
-                .HasOne(f => f.Province)
-                .WithMany(p => p.Facilities)
-                .HasForeignKey(f => f.provinceId);
-
-            modelBuilder.Entity<Facility>()
-                .HasOne(f => f.Region)
-                .WithMany(r => r.Facilities)
-                .HasForeignKey(f => f.regionId);
 
             modelBuilder.Entity<Facility>()
                 .HasOne(f => f.Organisation)
@@ -196,16 +221,15 @@ namespace backend_mssql.Data
 
             modelBuilder.Entity<CertStatus>().HasKey(c => c.certStatusId);
             modelBuilder.Entity<Specialisation>().HasKey(s => s.specialisationId);
+            modelBuilder.Entity<Specialisation>()
+                .HasMany(s => s.Surveyors)
+                .WithMany(s => s.Specialisations);
+
             modelBuilder.Entity<Surveyor>().HasKey(s => s.surveyorId);
             modelBuilder.Entity<Surveyor>()
                 .HasOne(s => s.CertStatus)
                 .WithMany(c => c.Surveyors)
                 .HasForeignKey(s => s.certStatusId);
-
-            modelBuilder.Entity<Surveyor>()
-                .HasOne(s => s.Specialisation)
-                .WithMany(sp => sp.Surveyors)
-                .HasForeignKey(s => s.specialisationId);
         }
     }
 }
