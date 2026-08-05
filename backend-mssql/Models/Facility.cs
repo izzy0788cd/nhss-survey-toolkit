@@ -7,34 +7,36 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace backend_mssql.Models
 {
-    public class Facilities
+    public class Facility
     {
         [Key]
         public int facilityId { get; set; }
         [MaxLength(200)]
         public required string facilityName { get; set; }
-        [ForeignKey("Levels")]
+        [ForeignKey("Level")]
         public required int levelId { get; set; }
-        [ForeignKey("Districts")]
+        [ForeignKey("District")]
         public required int districtId { get; set; }
-        [ForeignKey("Provinces")]
+        [ForeignKey("Province")]
         public required int provinceId { get; set; }
-        [ForeignKey("Regions")]
+        [ForeignKey("Region")]
         public required int regionId { get; set; }
-        [ForeignKey("Organizations")]
-        public required int organizationId { get; set; }
-        [ForeignKey("Status")]
+        [ForeignKey("Organisation")]
+        public required int organisationId { get; set; }
+        [ForeignKey("CreditationStatus")]
         public required int statusId { get; set; }
         [MaxLength(200)]
         public string? headOfFacility { get; set; }
         [MaxLength(500)]
         public string? facilityComments { get; set; }
 
-        public Levels? Level { get; set; }
-        public Districts? District { get; set; }
-        public Provinces? Province { get; set; }
-        public Regions? Region { get; set; }
-        public Organisations? Organization { get; set; }
-        public Status? Status { get; set; }
+        public Level? Level { get; set; }
+        public District? District { get; set; }
+        public Province? Province { get; set; }
+        public Region? Region { get; set; }
+        public Organisation? Organisation { get; set; }
+        public CreditationStatus? Status { get; set; }
+
+        public ICollection<Survey> Surveys { get; set; } = new List<Survey>();
     }
 }

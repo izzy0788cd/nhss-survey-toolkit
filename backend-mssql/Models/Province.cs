@@ -7,7 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace backend_mssql.Models
 {
-    public class Provinces
+    public class Province
     {
         [Key]
         public int provinceId { get; set; }
@@ -15,6 +15,9 @@ namespace backend_mssql.Models
         public required string provinceName { get; set; }
         [ForeignKey("Regions")]
         public required int regionId { get; set; }
-        public Regions? Region { get; set; }
+        public Region? Region { get; set; }
+
+        public ICollection<District>? Districts { get; set; } = new List<District>();
+        public ICollection<Facility>? Facilities { get; set; } = new List<Facility>();
     }
 }

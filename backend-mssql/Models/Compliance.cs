@@ -14,8 +14,11 @@ namespace backend_mssql.Models
         [MaxLength(200)]
         public required string complianceSummary { get; set; }
         public bool isApplicable { get; set; }
-        [ForeignKey("Criteria")]
-        public required int criteriaId { get; set; }
-        public Criteria? Criteria { get; set; }
+        [ForeignKey("Criterion")]
+        public required int criterionId { get; set; }
+        public Criterion? Criterion { get; set; }
+
+        public ICollection<Evidence>? Evidence { get; set; } = new List<Evidence>();
+        public ICollection<SurveyAssessment>? SurveyAssessments { get; set; } = new List<SurveyAssessment>();
     }
 }

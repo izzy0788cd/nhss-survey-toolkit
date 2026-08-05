@@ -7,17 +7,17 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace backend_mssql.Models
 {
-    public class UserAccounts
+    public class UserAccount
     {
         [Key]
         public int accountId { get; set; }
-        [ForeignKey("Users")]
+        [ForeignKey("User")]
         public int userId { get; set; }
         [MaxLength(200)]
         public required string firstName { get; set; }
         [MaxLength(200)]
         public required string lastName { get; set; }
-        [ForeignKey("Organisations")]
+        [ForeignKey("Organisation")]
         public int organisationId { get; set; }
         [MaxLength(200)]
         public string? position { get; set; }
@@ -30,7 +30,7 @@ namespace backend_mssql.Models
         [MaxLength(200)]
         public string? notes { get; set; }
 
-        public Organisations? Organisations { get; set; }
-        public Users? Users { get; set; }
+        public Organisation? Organisations { get; set; }
+        public User? User { get; set; }
     }
 }

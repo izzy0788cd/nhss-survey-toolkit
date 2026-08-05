@@ -15,5 +15,7 @@ namespace backend_mssql.Models
         public required string certStatusLabel { get; set; }
         [MaxLength(500)]
         public string? certStatusDescription { get; set; }
+
+        public ICollection<Surveyor> Surveyors { get; set; } = new List<Surveyor>();
     }
 }

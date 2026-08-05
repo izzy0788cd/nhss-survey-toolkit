@@ -7,7 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace backend_mssql.Models
 {
-    public class Scores
+    public class Score
     {
         [Key]
         public int scoreId { get; set; }
@@ -16,5 +16,7 @@ namespace backend_mssql.Models
         public required string scoreLabel { get; set; }
         [MaxLength(500)]
         public required string scoreDescription { get; set; }
+
+        public ICollection<SurveyAssessment> SurveyAssessments { get; set; } = new List<SurveyAssessment>();
     }
 }

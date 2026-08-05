@@ -7,7 +7,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace backend_mssql.Models
 {
-    public class Standards
+    public class Standard
     {
         [Key]
         public int standardId { get; set; }
@@ -20,7 +20,10 @@ namespace backend_mssql.Models
         [ForeignKey("Functions")]
         public required int functionId { get; set; }
 
-        public Components? Component { get; set; }
-        public Functions? Function { get; set; }
+        public Component? Component { get; set; }
+        public Function? Function { get; set; }
+
+        public ICollection<Criterion>? Criteria { get; set; }
+        public ICollection<SurveyAssessment>? SurveyAssessments { get; set; }
     }
 }
