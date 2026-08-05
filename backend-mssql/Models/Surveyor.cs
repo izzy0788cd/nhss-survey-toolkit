@@ -23,5 +23,6 @@ namespace backend_mssql.Models
         public ICollection<Specialisation> Specialisations { get; set; } = new List<Specialisation>(); // Surveyor's specialisations
         public ICollection<Survey> Surveys { get; set; } = new List<Survey>(); // Survey team lead
         public ICollection<SurveyAssessment> SurveyAssessments { get; set; } = new List<SurveyAssessment>(); // Surveyor carrying out the assessment
+        public ICollection<AssessmentResult> AssessmentResults { get; set; } = new List<AssessmentResult>(); // Surveyor carrying out the assessment
     }
 }

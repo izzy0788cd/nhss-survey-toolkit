@@ -230,6 +230,11 @@ namespace backend_mssql.Data
                 .HasOne(s => s.CertStatus)
                 .WithMany(c => c.Surveyors)
                 .HasForeignKey(s => s.certStatusId);
+
+            modelBuilder.Entity<AssessmentResult>().HasKey(ar => ar.resultId);
+            modelBuilder.Entity<AssessmentResult>()
+                .HasOne(ar => ar.SurveyAssessment)
+                .WithOne(sa => sa.AssessmentResult);
         }
     }
 }

@@ -41,5 +41,6 @@ namespace backend_mssql.Models
         public RiskRating? riskRating { get; set; }
         [MaxLength(500)]
         public string? riskComments { get; set; }
+        public AssessmentResult? AssessmentResult { get; set; } //navigation property to AssessmentResult
     }
 }
